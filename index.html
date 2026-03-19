@@ -3,121 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HN-Connect | Valorisation des Compétences Hybrides</title>
+    <title>HN-Transform | Paris 8</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
 </head>
-<body class="bg-slate-50 font-sans text-slate-900">
+<body class="bg-slate-100 font-sans min-h-screen">
 
-    <nav class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-50">
-        <div class="flex items-center gap-2">
-            <div class="bg-indigo-600 text-white p-2 rounded-lg">
-                <i class="fa-solid fa-microchip"></i>
+    <nav class="bg-white border-b border-slate-200 p-4 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg shadow-lg">
+                    <i class="fa-solid fa-arrows-rotate text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight">HN-TRANSFORM <span class="text-indigo-500 font-medium text-sm">v2.0</span></h1>
             </div>
-            <span class="text-xl font-bold tracking-tight text-indigo-900">HN<span class="text-indigo-500">Connect</span></span>
-        </div>
-        <div class="flex gap-6 text-sm font-medium text-slate-600">
-            <a href="#" class="hover:text-indigo-600">Mon Profil</a>
-            <a href="#" class="hover:text-indigo-600">Projets</a>
-            <a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition">Exporter mon CV HN</a>
+            <div class="flex flex-wrap justify-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button onclick="switchParcours('CEN')" id="btn-CEN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md">CEN</button>
+                <button onclick="switchParcours('GSI')" id="btn-GSI" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">GSI</button>
+                <button onclick="switchParcours('NET')" id="btn-NET" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">NET</button>
+                <button onclick="switchParcours('ACEHN')" id="btn-ACEHN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">ACEHN</button>
+                <button onclick="switchParcours('MTN')" id="btn-MTN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">MTN</button>
+            </div>
         </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto mt-10 p-6">
+    <main class="max-w-7xl mx-auto py-10 px-6">
         
-        <header class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-8 items-center mb-10">
-            <div class="w-32 h-32 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center text-white text-4xl font-bold">
-                JD
-            </div>
-            <div class="flex-1 text-center md:text-left">
-                <h1 class="text-3xl font-extrabold text-slate-800">Jean Dupont</h1>
-                <p class="text-indigo-600 font-semibold text-lg">Expert en Humanités Numériques</p>
-                <p class="mt-2 text-slate-500 max-w-2xl text-sm leading-relaxed">
-                    Spécialiste de la donnée culturelle. Je traduis des problématiques complexes de Sciences Humaines en solutions techniques exploitables (Python, Analyse de données, UX Design).
-                </p>
-            </div>
-            <div class="flex gap-2">
-                <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Disponible</span>
-            </div>
-        </header>
+        <div class="mb-12">
+            <h2 id="parcours-title" class="text-4xl font-black text-slate-900 mb-2 underline decoration-indigo-500 decoration-8 underline-offset-4 tracking-tight">Parcours CEN</h2>
+            <p id="parcours-desc" class="text-slate-500 max-w-2xl text-lg mt-4">Chargement...</p>
+        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
-            <section class="lg:col-span-2 space-y-6">
-                <h2 class="text-xl font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
-                    Matrice de Compétences Hybrides
-                </h2>
-
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-300 transition-all group">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Dimension Académique</span>
-                            <h3 class="text-lg font-bold text-slate-700">Critique et Analyse de Corpus Textuels</h3>
-                        </div>
-                        <i class="fa-solid fa-arrow-right text-indigo-300 group-hover:translate-x-1 transition-transform"></i>
-                        <div class="text-right">
-                            <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Valeur Marché Pro</span>
-                            <h3 class="text-lg font-bold text-indigo-600">Data Mining & NLP</h3>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-xl flex gap-3 flex-wrap">
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#Python</span>
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#NLTK</span>
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#AnalyseSémantique</span>
-                    </div>
+            <div class="space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Savoir-faire Académiques (Paris 8)</h3>
+                    <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-1 rounded font-bold uppercase tracking-tighter italic text-indigo-700">Source : Enquête 2026</span>
                 </div>
 
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-indigo-300 transition-all group">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Dimension Académique</span>
-                            <h3 class="text-lg font-bold text-slate-700">Mise en valeur du Patrimoine</h3>
+                <div id="academic-list" class="space-y-4">
+                    </div>
+            </div>
+
+            <div class="relative">
+                <div class="sticky top-28">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-2 mb-6">
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest text-indigo-500">Compétences Marché (Fiches RNCP)</h3>
+                        <span class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded font-bold uppercase tracking-widest animate-pulse">Solution</span>
+                    </div>
+
+                    <div id="output-card" class="bg-white rounded-[2.5rem] p-8 shadow-2xl border border-slate-200 min-h-[450px] flex flex-col justify-center items-center text-center transition-all duration-500">
+                        <div id="default-view">
+                            <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 text-indigo-300 text-3xl">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-2 tracking-tight">Outil de Médiation Sémantique</h4>
+                            <p class="text-slate-500 text-sm px-10">Sélectionnez une expérience à gauche pour la traduire en <strong>langage recruteur</strong>.</p>
                         </div>
-                        <i class="fa-solid fa-arrow-right text-indigo-300"></i>
-                        <div class="text-right">
-                            <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Valeur Marché Pro</span>
-                            <h3 class="text-lg font-bold text-indigo-600">Gestion de Projet Web & UX</h3>
+
+                        <div id="result-view" class="hidden w-full text-left animate-fadeIn">
+                             <div class="flex items-start gap-4 mb-8">
+                                <div id="res-icon" class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg shadow-indigo-200"></div>
+                                <div>
+                                    <h4 id="res-job" class="text-2xl font-black text-slate-900 leading-tight tracking-tight"></h4>
+                                    <p id="res-cat" class="text-indigo-600 font-bold text-sm uppercase tracking-tighter"></p>
+                                </div>
+                             </div>
+                             
+                             <div class="space-y-8">
+                                <div>
+                                    <p class="text-[10px] font-black text-slate-400 uppercase mb-3 flex items-center gap-2">
+                                        <i class="fa-solid fa-key text-indigo-400"></i> Mots-clés stratégiques
+                                    </p>
+                                    <div id="res-keywords" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                                    <p class="text-[10px] font-black text-indigo-400 uppercase mb-2 tracking-widest">Pourquoi ce profil HN est unique ?</p>
+                                    <p id="res-value" class="text-slate-700 leading-relaxed text-sm italic font-medium"></p>
+                                </div>
+                             </div>
                         </div>
                     </div>
-                    <div class="bg-slate-50 p-4 rounded-xl flex gap-3 flex-wrap">
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#CMS</span>
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#IIIF</span>
-                        <span class="bg-white border border-slate-200 px-3 py-1 rounded-md text-xs font-medium italic text-slate-600">#Accessibilité</span>
-                    </div>
                 </div>
-            </section>
-
-            <section class="space-y-6">
-                <h2 class="text-xl font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-folder-open text-emerald-500"></i>
-                    Réalisations (Preuves)
-                </h2>
-
-                <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden group">
-                    <div class="absolute -right-4 -bottom-4 opacity-10 text-8xl rotate-12 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2 uppercase tracking-tight">Projet : Dataviz 18ème</h3>
-                    <p class="text-indigo-200 text-xs leading-relaxed mb-4">
-                        Visualisation interactive de la circulation des idées au siècle des Lumières via D3.js.
-                    </p>
-                    <button class="text-xs font-bold bg-indigo-500 hover:bg-indigo-400 px-4 py-2 rounded-lg transition">
-                        Explorer le projet
-                    </button>
-                </div>
-
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <h3 class="text-slate-800 font-bold mb-1 uppercase tracking-tight text-sm">Mémoire de Recherche</h3>
-                    <p class="text-slate-500 text-xs mb-3 italic">"L'impact du numérique sur l'archivistique moderne"</p>
-                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                        <div class="bg-indigo-600 h-full w-[85%]"></div>
-                    </div>
-                    <span class="text-[10px] text-slate-400 mt-1 block font-bold">COMPLÉTÉ À 85%</span>
-                </div>
-            </section>
+            </div>
         </div>
     </main>
 
+    <script>
+        const database = {
+            CEN: {
+                title: "Parcours CEN",
+                desc: "Création et Édition Numériques : du concept créatif au management crossmédia.",
+                skills: [
+                    {
+                        id: 'cen1',
+                        academic: "Modélisation et conception de systèmes d’information multi-supports (crossmédia).",
+                        job: "Product Designer / UX Lead",
+                        cat: "Design & Stratégie",
+                        icon: "fa-solid fa-bezier-curve",
+                        keywords: ["Design System", "Architecture de l'information", "User Experience", "Cross-platform"],
+                        value: "Capacité unique à maintenir une cohérence éditoriale et visuelle sur des écosystèmes complexes."
+                    },
+                    {
+                        id: 'cen2',
+                        academic: "Management, veille technologique et direction d'équipes créatives.",
+                        job: "Creative Product Manager",
+                        cat: "Management & Innovation",
+                        icon: "fa-solid fa-lightbulb",
+                        keywords: ["Méthodes Agiles", "Veille Tech", "Roadmap Produit", "Direction Artistique"],
+                        value: "Expertise dans la coordination de profils techniques et créatifs pour des projets innovants."
+                    }
+                ]
+            },
+            GSI: {
+                title: "Parcours GSI",
+                desc: "Gestion Stratégique de l'Information : piloter les données et le savoir des organisations.",
+                skills: [
+                    {
+                        id: 'gsi1',
+                        academic: "Maîtrise de la chaîne documentaire et records management (GED, SIGB).",
+                        job: "Data Governance Manager",
+                        cat: "Gouvernance de l'Information",
+                        icon: "fa-solid fa-database",
+                        keywords: ["Records Management", "Audit de données", "RGPD", "Indexing"],
+                        value: "Assure la fiabilité et l'accessibilité de l'information critique. Expert en structuration de données."
+                    },
+                    {
+                        id: 'gsi2',
+                        academic: "Audit, diagnostic et organisation de la gestion des connaissances.",
+                        job: "Knowledge Manager",
+                        cat: "Intelligence Collective",
+                        icon: "fa-solid fa-brain",
+                        keywords: ["KM Strategy", "Business Intelligence", "Audit de flux", "Capitalisation"],
+                        value: "Transforme l'information brute en actif stratégique pour l'aide à la décision."
+                    }
+                ]
+            },
+            NET: {
+                title: "Parcours NET",
+                desc: "Numérique : Enjeux et Technologies. L'hybridation entre sciences humaines et ingénierie.",
+                skills: [
+                    {
+                        id: 'net1',
+                        academic: "Analyse des enjeux sociaux et interprétation de données massives (Big Data).",
+                        job: "Data Analyst & Strategy",
+                        cat: "Analyse & Prospective",
+                        icon: "fa-solid fa-chart-pie",
+                        keywords: ["Big Data", "Analyse Quantitative", "Éthique de l'IA", "Social Listening"],
+                        value: "Apporte une lecture humaine et critique des données pour guider la stratégie d'innovation."
+                    },
+                    {
+                        id: 'net2',
+                        academic: "Conception de prototypes d’usages innovants (IoT, 3D, Smart Cities).",
+                        job: "Innovation Consultant",
+                        cat: "R&D Prototypage",
+                        icon: "fa-solid fa-microchip",
+                        keywords: ["IoT", "Prototypage Rapide", "Design d'Interaction", "Action-Recherche"],
+                        value: "Capacité à transformer un concept théorique en preuve de concept technique centrée sur l'humain."
+                    }
+                ]
+            },
+            ACEHN: {
+                title: "Parcours ACEHN",
+                desc: "Analyse et Conception des environnements humains et numériques : valorisation des données.",
+                skills: [
+                    {
+                        id: 'acehn1',
+                        academic: "Analyses statistiques des réseaux sociaux et suivi de campagnes d'information.",
+                        job: "Social Media Analyst",
+                        cat: "Performance Marketing",
+                        icon: "fa-solid fa-chart-line",
+                        keywords: ["KPIs", "ROI", "Social Listening", "Benchmarking"],
+                        value: "Traduit les interactions sociales en indicateurs de performance stratégiques."
+                    },
+                    {
+                        id: 'acehn2',
+                        academic: "Enquêtes en ligne et analyse des comportements/usages des consommateurs.",
+                        job: "UX Researcher / Insight",
+                        cat: "Études & Usages",
+                        icon: "fa-solid fa-users-viewfinder",
+                        keywords: ["Études de marché", "User Testing", "Sondages", "Segmentation"],
+                        value: "Détecte les tendances émergentes grâce à une rigueur d'enquête universitaire unique."
+                    }
+                ]
+            },
+            MTN: {
+                title: "Parcours MTN",
+                desc: "Transitions Numériques : innovation sociale, médiation scientifique et prospective.",
+                skills: [
+                    {
+                        id: 'mtn1',
+                        academic: "Veille numérique internationale et dépassement des engouements technologiques.",
+                        job: "Digital Transformation Consultant",
+                        cat: "Stratégie de Changement",
+                        icon: "fa-solid fa-earth-americas",
+                        keywords: ["Maturité Numérique", "Change Management", "Veille Stratégique", "Prospective"],
+                        value: "Sépare les effets de mode des réelles opportunités de croissance durable."
+                    },
+                    {
+                        id: 'mtn2',
+                        academic: "Immersion multi-acteurs et déploiement de démarches d'innovation sociale.",
+                        job: "Ecosystem Innovation Manager",
+                        cat: "Innovation Ouverte",
+                        icon: "fa-solid fa-flask-vial",
+                        keywords: ["Open Innovation", "Partenariats Public-Privé", "Lab Management", "CFA/Cap Digital"],
+                        value: "Crée des ponts opérationnels entre recherche, institutions et entreprises."
+                    }
+                ]
+            }
+        };
+
+        let currentParcours = 'CEN';
+
+        function switchParcours(p) {
+            currentParcours = p;
+            document.querySelectorAll('.parcours-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-600', 'hover:bg-white');
+            });
+            document.getElementById('btn-'+p).classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+            document.getElementById('parcours-title').innerText = database[p].title;
+            document.getElementById('parcours-desc').innerText = database[p].desc;
+            renderAcademicList();
+            resetOutput();
+        }
+
+        function renderAcademicList() {
+            const list = document.getElementById('academic-list');
+            list.innerHTML = '';
+            database[currentParcours].skills.forEach(s => {
+                list.innerHTML += `
+                    <div onclick="transform('${s.id}')" class="bg-white p-6 rounded-2xl border-2 border-transparent hover:border-indigo-500 cursor-pointer transition-all shadow-sm group active:scale-95 animate-fadeIn">
+                        <p class="text-slate-700 font-medium leading-snug group-hover:text-indigo-700">${s.academic}</p>
+                        <div class="mt-4 flex items-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <i class="fa-solid fa-wand-sparkles mr-2 text-indigo-400"></i> Transformer en compétence métier
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function transform(id) {
+            const skill = database[currentParcours].skills.find(s => s.id === id);
+            document.getElementById('default-view').classList.add('hidden');
+            const resView = document.getElementById('result-view');
+            resView.classList.remove('hidden');
+            resView.style.animation = 'none';
+            resView.offsetHeight; // Trigger reflow
+            resView.style.animation = null;
+
+            document.getElementById('res-icon').innerHTML = `<i class="${skill.icon}"></i>`;
+            document.getElementById('res-job').innerText = skill.job;
+            document.getElementById('res-cat').innerText = skill.cat;
+            document.getElementById('res-value').innerText = skill.value;
+
+            const kwCont = document.getElementById('res-keywords');
+            kwCont.innerHTML = '';
+            skill.keywords.forEach(kw => {
+                kwCont.innerHTML += `<span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-tighter">${kw}</span>`;
+            });
+        }
+
+        function resetOutput() {
+            document.getElementById('default-view').classList.remove('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+        }
+
+        switchParcours('CEN'); // Init
+    </script>
 </body>
 </html>
