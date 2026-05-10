@@ -1,280 +1,371 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HN-Transform | Paris 8</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Humanités Numériques</title>
+  <style>
+    :root{
+      --bg:#f7f7fb;
+      --card:#fff;
+      --text:#1f2430;
+      --muted:#667085;
+      --accent:#8b2f3d;
+      --line:#e5e7eb;
+      --soft:#f3eef0;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background:linear-gradient(90deg,#24111a,#4a1f2d);
+      color:#fff;
+      padding:28px 20px;
+    }
+    header h1{margin:0 0 6px;font-size:28px}
+    header p{margin:0;color:#f4dfe4}
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:20px;
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:20px;
+    }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,.04);
+    }
+    .sidebar h2,.main h2{margin:0 0 12px;font-size:18px}
+    .nav a{
+      display:block;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      color:var(--text);
+      margin-bottom:8px;
+      background:#fafafa;
+      border:1px solid transparent;
+    }
+    .nav a:hover,.nav a.active{
+      border-color:#d9c0c6;
+      background:var(--soft);
+      color:#5d1627;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:16px;
+      color:#5d1627;
+    }
+    .muted{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .chip{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      background:#f4eaed;
+      color:#5d1627;
+      font-size:13px;
+      border:1px solid #e5c8cf;
+      margin:4px 6px 0 0;
+    }
+    select,input,textarea,button{
+      width:100%;
+      padding:11px 12px;
+      border-radius:10px;
+      border:1px solid #d7dbe2;
+      font:inherit;
+      background:#fff;
+    }
+    textarea{
+      min-height:92px;
+      resize:vertical;
+    }
+    button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+    }
+    button.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--accent);
+    }
+    .formgrid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .section{margin-bottom:18px}
+    .label{
+      display:block;
+      font-size:13px;
+      color:#344054;
+      margin:0 0 6px;
+    }
+    .preview{
+      border-left:4px solid var(--accent);
+      padding-left:14px;
+    }
+    .footer{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px 24px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .table{
+      width:100%;
+      border-collapse:collapse;
+    }
+    .table th,.table td{
+      border-bottom:1px solid var(--line);
+      padding:10px 8px;
+      text-align:left;
+      font-size:14px;
+      vertical-align:top;
+    }
+    .table th{
+      color:#5d1627;
+      background:#fcfafb;
+    }
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr}
+      .grid,.formgrid{grid-template-columns:1fr}
+    }
+  </style>
 </head>
-<body class="bg-slate-100 font-sans min-h-screen">
+<body>
+<header>
+  <h1>Plateforme Portfolio — Humanités Numériques</h1>
+  <p>Prototype de médiation sémantique pour valoriser les compétences RNCP et les rendre lisibles pour les recruteurs.</p>
+</header>
 
-    <nav class="bg-white border-b border-slate-200 p-4 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <div class="bg-indigo-600 text-white p-2 rounded-lg shadow-lg">
-                    <i class="fa-solid fa-arrows-rotate text-xl"></i>
-                </div>
-                <h1 class="text-xl font-bold text-slate-800 tracking-tight">HN-TRANSFORM <span class="text-indigo-500 font-medium text-sm">v2.0</span></h1>
-            </div>
-            <div class="flex flex-wrap justify-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <button onclick="switchParcours('CEN')" id="btn-CEN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-md">CEN</button>
-                <button onclick="switchParcours('GSI')" id="btn-GSI" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">GSI</button>
-                <button onclick="switchParcours('NET')" id="btn-NET" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">NET</button>
-                <button onclick="switchParcours('ACEHN')" id="btn-ACEHN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">ACEHN</button>
-                <button onclick="switchParcours('MTN')" id="btn-MTN" class="parcours-btn px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-white">MTN</button>
-            </div>
-        </div>
+<div class="wrap">
+  <aside class="panel sidebar">
+    <h2>Navigation</h2>
+    <nav class="nav">
+      <a class="active" href="#accueil">Accueil</a>
+      <a href="#parcours">Choisir mon parcours</a>
+      <a href="#competences">Compétences RNCP</a>
+      <a href="#preuves">Mes preuves</a>
+      <a href="#portfolio">Aperçu portfolio</a>
+      <a href="#recruteur">Vue recruteur</a>
+      <a href="#export">Export / partage</a>
     </nav>
 
-    <main class="max-w-7xl mx-auto py-10 px-6">
-        
-        <div class="mb-12">
-            <h2 id="parcours-title" class="text-4xl font-black text-slate-900 mb-2 underline decoration-indigo-500 decoration-8 underline-offset-4 tracking-tight">Parcours CEN</h2>
-            <p id="parcours-desc" class="text-slate-500 max-w-2xl text-lg mt-4">Chargement...</p>
+    <div class="section">
+      <h2>Parcours</h2>
+      <div class="muted">ACEHN, CEN, GSI, NET, MTN</div>
+      <div style="margin-top:10px">
+        <span class="chip">ACEHN</span><span class="chip">CEN</span><span class="chip">GSI</span><span class="chip">NET</span><span class="chip">MTN</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Accès rapide</h2>
+      <button class="secondary" onclick="window.location.hash='#portfolio'">Voir le portfolio</button>
+    </div>
+  </aside>
+
+  <main class="panel main" id="accueil">
+    <section class="section">
+      <h2>Tableau de bord</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Choix du parcours</h3>
+          <div class="muted">L'étudiant sélectionne son parcours pour charger les compétences spécifiques et les débouchés associés.</div>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            
-            <div class="space-y-6">
-                <div class="flex items-center justify-between border-b border-slate-300 pb-2">
-                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Savoir-faire Académiques (Paris 8)</h3>
-                    <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-1 rounded font-bold uppercase tracking-tighter italic text-indigo-700">Source : Enquête 2026</span>
-                </div>
-
-                <div id="academic-list" class="space-y-4">
-                    </div>
-            </div>
-
-            <div class="relative">
-                <div class="sticky top-28">
-                    <div class="flex items-center justify-between border-b border-slate-300 pb-2 mb-6">
-                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest text-indigo-500">Compétences Marché (Fiches RNCP)</h3>
-                        <span class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded font-bold uppercase tracking-widest animate-pulse">Solution</span>
-                    </div>
-
-                    <div id="output-card" class="bg-white rounded-[2.5rem] p-8 shadow-2xl border border-slate-200 min-h-[450px] flex flex-col justify-center items-center text-center transition-all duration-500">
-                        <div id="default-view">
-                            <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 text-indigo-300 text-3xl">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-slate-800 mb-2 tracking-tight">Outil de Médiation Sémantique</h4>
-                            <p class="text-slate-500 text-sm px-10">Sélectionnez une expérience à gauche pour la traduire en <strong>langage recruteur</strong>.</p>
-                        </div>
-
-                        <div id="result-view" class="hidden w-full text-left animate-fadeIn">
-                             <div class="flex items-start gap-4 mb-8">
-                                <div id="res-icon" class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg shadow-indigo-200"></div>
-                                <div>
-                                    <h4 id="res-job" class="text-2xl font-black text-slate-900 leading-tight tracking-tight"></h4>
-                                    <p id="res-cat" class="text-indigo-600 font-bold text-sm uppercase tracking-tighter"></p>
-                                </div>
-                             </div>
-                             
-                             <div class="space-y-8">
-                                <div>
-                                    <p class="text-[10px] font-black text-slate-400 uppercase mb-3 flex items-center gap-2">
-                                        <i class="fa-solid fa-key text-indigo-400"></i> Mots-clés stratégiques
-                                    </p>
-                                    <div id="res-keywords" class="flex flex-wrap gap-2"></div>
-                                </div>
-                                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
-                                    <p class="text-[10px] font-black text-indigo-400 uppercase mb-2 tracking-widest">Pourquoi ce profil HN est unique ?</p>
-                                    <p id="res-value" class="text-slate-700 leading-relaxed text-sm italic font-medium"></p>
-                                </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="card">
+          <h3>2. Compétences RNCP</h3>
+          <div class="muted">Les blocs RNCP sont affichés comme base de normalisation et de traduction professionnelle.</div>
         </div>
-    </main>
+        <div class="card">
+          <h3>3. Preuves</h3>
+          <div class="muted">Chaque compétence peut être liée à un projet, un stage, un livrable ou une production.</div>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        const database = {
-            CEN: {
-                title: "Parcours CEN",
-                desc: "Création et Édition Numériques : du concept créatif au management crossmédia.",
-                skills: [
-                    {
-                        id: 'cen1',
-                        academic: "Modélisation et conception de systèmes d’information multi-supports (crossmédia).",
-                        job: "Product Designer / UX Lead",
-                        cat: "Design & Stratégie",
-                        icon: "fa-solid fa-bezier-curve",
-                        keywords: ["Design System", "Architecture de l'information", "User Experience", "Cross-platform"],
-                        value: "Capacité unique à maintenir une cohérence éditoriale et visuelle sur des écosystèmes complexes."
-                    },
-                    {
-                        id: 'cen2',
-                        academic: "Management, veille technologique et direction d'équipes créatives.",
-                        job: "Creative Product Manager",
-                        cat: "Management & Innovation",
-                        icon: "fa-solid fa-lightbulb",
-                        keywords: ["Méthodes Agiles", "Veille Tech", "Roadmap Produit", "Direction Artistique"],
-                        value: "Expertise dans la coordination de profils techniques et créatifs pour des projets innovants."
-                    }
-                ]
-            },
-            GSI: {
-                title: "Parcours GSI",
-                desc: "Gestion Stratégique de l'Information : piloter les données et le savoir des organisations.",
-                skills: [
-                    {
-                        id: 'gsi1',
-                        academic: "Maîtrise de la chaîne documentaire et records management (GED, SIGB).",
-                        job: "Data Governance Manager",
-                        cat: "Gouvernance de l'Information",
-                        icon: "fa-solid fa-database",
-                        keywords: ["Records Management", "Audit de données", "RGPD", "Indexing"],
-                        value: "Assure la fiabilité et l'accessibilité de l'information critique. Expert en structuration de données."
-                    },
-                    {
-                        id: 'gsi2',
-                        academic: "Audit, diagnostic et organisation de la gestion des connaissances.",
-                        job: "Knowledge Manager",
-                        cat: "Intelligence Collective",
-                        icon: "fa-solid fa-brain",
-                        keywords: ["KM Strategy", "Business Intelligence", "Audit de flux", "Capitalisation"],
-                        value: "Transforme l'information brute en actif stratégique pour l'aide à la décision."
-                    }
-                ]
-            },
-            NET: {
-                title: "Parcours NET",
-                desc: "Numérique : Enjeux et Technologies. L'hybridation entre sciences humaines et ingénierie.",
-                skills: [
-                    {
-                        id: 'net1',
-                        academic: "Analyse des enjeux sociaux et interprétation de données massives (Big Data).",
-                        job: "Data Analyst & Strategy",
-                        cat: "Analyse & Prospective",
-                        icon: "fa-solid fa-chart-pie",
-                        keywords: ["Big Data", "Analyse Quantitative", "Éthique de l'IA", "Social Listening"],
-                        value: "Apporte une lecture humaine et critique des données pour guider la stratégie d'innovation."
-                    },
-                    {
-                        id: 'net2',
-                        academic: "Conception de prototypes d’usages innovants (IoT, 3D, Smart Cities).",
-                        job: "Innovation Consultant",
-                        cat: "R&D Prototypage",
-                        icon: "fa-solid fa-microchip",
-                        keywords: ["IoT", "Prototypage Rapide", "Design d'Interaction", "Action-Recherche"],
-                        value: "Capacité à transformer un concept théorique en preuve de concept technique centrée sur l'humain."
-                    }
-                ]
-            },
-            ACEHN: {
-                title: "Parcours ACEHN",
-                desc: "Analyse et Conception des environnements humains et numériques : valorisation des données.",
-                skills: [
-                    {
-                        id: 'acehn1',
-                        academic: "Analyses statistiques des réseaux sociaux et suivi de campagnes d'information.",
-                        job: "Social Media Analyst",
-                        cat: "Performance Marketing",
-                        icon: "fa-solid fa-chart-line",
-                        keywords: ["KPIs", "ROI", "Social Listening", "Benchmarking"],
-                        value: "Traduit les interactions sociales en indicateurs de performance stratégiques."
-                    },
-                    {
-                        id: 'acehn2',
-                        academic: "Enquêtes en ligne et analyse des comportements/usages des consommateurs.",
-                        job: "UX Researcher / Insight",
-                        cat: "Études & Usages",
-                        icon: "fa-solid fa-users-viewfinder",
-                        keywords: ["Études de marché", "User Testing", "Sondages", "Segmentation"],
-                        value: "Détecte les tendances émergentes grâce à une rigueur d'enquête universitaire unique."
-                    }
-                ]
-            },
-            MTN: {
-                title: "Parcours MTN",
-                desc: "Transitions Numériques : innovation sociale, médiation scientifique et prospective.",
-                skills: [
-                    {
-                        id: 'mtn1',
-                        academic: "Veille numérique internationale et dépassement des engouements technologiques.",
-                        job: "Digital Transformation Consultant",
-                        cat: "Stratégie de Changement",
-                        icon: "fa-solid fa-earth-americas",
-                        keywords: ["Maturité Numérique", "Change Management", "Veille Stratégique", "Prospective"],
-                        value: "Sépare les effets de mode des réelles opportunités de croissance durable."
-                    },
-                    {
-                        id: 'mtn2',
-                        academic: "Immersion multi-acteurs et déploiement de démarches d'innovation sociale.",
-                        job: "Ecosystem Innovation Manager",
-                        cat: "Innovation Ouverte",
-                        icon: "fa-solid fa-flask-vial",
-                        keywords: ["Open Innovation", "Partenariats Public-Privé", "Lab Management", "CFA/Cap Digital"],
-                        value: "Crée des ponts opérationnels entre recherche, institutions et entreprises."
-                    }
-                ]
-            }
-        };
+    <section class="section" id="parcours">
+      <h2>Choisir mon parcours</h2>
+      <div class="formgrid">
+        <div>
+          <label class="label">Parcours</label>
+          <select>
+            <option>ACEHN — Analyse et Conception des environnements humains et numériques</option>
+            <option>CEN — Créations et Éditions Numériques</option>
+            <option>GSI — Gestion Stratégique de l'Information</option>
+            <option>NET — Numérique : Enjeux et Technologies</option>
+            <option>MTN — Médiation et Transformation Numériques</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">Niveau</label>
+          <input value="Master 2" />
+        </div>
+      </div>
+    </section>
 
-        let currentParcours = 'CEN';
+    <section class="section" id="competences">
+      <h2>Bibliothèque de compétences</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Compétence</th>
+            <th>Comment l'afficher dans le portfolio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transversale</td>
+            <td>Conduire un projet</td>
+            <td>Rôles, étapes, livrables, calendrier, outils utilisés</td>
+          </tr>
+          <tr>
+            <td>Transversale</td>
+            <td>Communiquer pour transférer des connaissances</td>
+            <td>Présentation, article, poster, capsule vidéo, vulgarisation</td>
+          </tr>
+          <tr>
+            <td>Spécifique</td>
+            <td>Sélectionner des outils numériques avancés</td>
+            <td>Liste d'outils, niveau de maîtrise, contexte d'usage</td>
+          </tr>
+          <tr>
+            <td>Spécifique</td>
+            <td>Constituer et structurer un corpus</td>
+            <td>Méthode de collecte, encodage, stockage, nettoyage</td>
+          </tr>
+          <tr>
+            <td>Spécifique</td>
+            <td>Concevoir des dispositifs de médiation</td>
+            <td>Public visé, objectif, interface, retours d'usage</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-        function switchParcours(p) {
-            currentParcours = p;
-            document.querySelectorAll('.parcours-btn').forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
-                btn.classList.add('text-slate-600', 'hover:bg-white');
-            });
-            document.getElementById('btn-'+p).classList.add('bg-indigo-600', 'text-white', 'shadow-md');
-            document.getElementById('parcours-title').innerText = database[p].title;
-            document.getElementById('parcours-desc').innerText = database[p].desc;
-            renderAcademicList();
-            resetOutput();
-        }
+    <section class="section" id="preuves">
+      <h2>Ajouter une preuve</h2>
+      <div class="formgrid">
+        <div>
+          <label class="label">Titre du projet</label>
+          <input placeholder="Ex. Cartographie des usages numériques" />
+        </div>
+        <div>
+          <label class="label">Compétence associée</label>
+          <input placeholder="Ex. Constituer et structurer un corpus" />
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="label">Description courte</label>
+        <textarea placeholder="Expliquez ce que vous avez fait, avec quels outils, pour quel objectif et quels résultats."></textarea>
+      </div>
+      <div class="formgrid" style="margin-top:12px">
+        <div>
+          <label class="label">Type de preuve</label>
+          <select>
+            <option>Projet</option>
+            <option>Stage</option>
+            <option>Article</option>
+            <option>Présentation</option>
+            <option>Prototype</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">Lien / fichier</label>
+          <input placeholder="URL, PDF, GitHub..." />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button style="max-width:200px">Ajouter la preuve</button>
+        <button class="secondary" style="max-width:200px">Enregistrer comme brouillon</button>
+      </div>
+    </section>
 
-        function renderAcademicList() {
-            const list = document.getElementById('academic-list');
-            list.innerHTML = '';
-            database[currentParcours].skills.forEach(s => {
-                list.innerHTML += `
-                    <div onclick="transform('${s.id}')" class="bg-white p-6 rounded-2xl border-2 border-transparent hover:border-indigo-500 cursor-pointer transition-all shadow-sm group active:scale-95 animate-fadeIn">
-                        <p class="text-slate-700 font-medium leading-snug group-hover:text-indigo-700">${s.academic}</p>
-                        <div class="mt-4 flex items-center text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                            <i class="fa-solid fa-wand-sparkles mr-2 text-indigo-400"></i> Transformer en compétence métier
-                        </div>
-                    </div>
-                `;
-            });
-        }
+    <section class="section" id="portfolio">
+      <h2>Aperçu portfolio</h2>
+      <div class="card preview">
+        <h3>Nom étudiant — Master Humanités Numériques</h3>
+        <div class="muted">Profil hybride orienté médiation, données et valorisation des savoirs.</div>
+        <div style="margin-top:10px">
+          <span class="chip">Conduite de projet</span>
+          <span class="chip">Médiation sémantique</span>
+          <span class="chip">Analyse de corpus</span>
+          <span class="chip">Communication spécialisée</span>
+        </div>
+        <div class="muted" style="margin-top:12px">
+          Exemple de mise en récit : participation à un projet de prototype ePortfolio visant à traduire des compétences académiques en preuves professionnelles lisibles.
+        </div>
+      </div>
+    </section>
 
-        function transform(id) {
-            const skill = database[currentParcours].skills.find(s => s.id === id);
-            document.getElementById('default-view').classList.add('hidden');
-            const resView = document.getElementById('result-view');
-            resView.classList.remove('hidden');
-            resView.style.animation = 'none';
-            resView.offsetHeight; // Trigger reflow
-            resView.style.animation = null;
+    <section class="section" id="recruteur">
+      <h2>Vue recruteur</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Résumé</h3>
+          <div class="muted">5 lignes maximum avec parcours, spécialité, objectif, valeur ajoutée.</div>
+        </div>
+        <div class="card">
+          <h3>Compétences clés</h3>
+          <div class="muted">Affichage prioritaire des 5 compétences les plus pertinentes pour l'offre.</div>
+        </div>
+        <div class="card">
+          <h3>Preuves</h3>
+          <div class="muted">Accès direct aux projets et fichiers pour vérifier les savoir-faire.</div>
+        </div>
+      </div>
+    </section>
 
-            document.getElementById('res-icon').innerHTML = `<i class="${skill.icon}"></i>`;
-            document.getElementById('res-job').innerText = skill.job;
-            document.getElementById('res-cat').innerText = skill.cat;
-            document.getElementById('res-value').innerText = skill.value;
+    <section class="section" id="export">
+      <h2>Export et partage</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>PDF</h3>
+          <div class="muted">Exporter un portfolio propre pour candidature.</div>
+        </div>
+        <div class="card">
+          <h3>Lien public</h3>
+          <div class="muted">Partager une version consultable par un recruteur.</div>
+        </div>
+        <div class="card">
+          <h3>Version privée</h3>
+          <div class="muted">Garder le brouillon visible seulement par l'étudiant et le tuteur.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
 
-            const kwCont = document.getElementById('res-keywords');
-            kwCont.innerHTML = '';
-            skill.keywords.forEach(kw => {
-                kwCont.innerHTML += `<span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-tighter">${kw}</span>`;
-            });
-        }
-
-        function resetOutput() {
-            document.getElementById('default-view').classList.remove('hidden');
-            document.getElementById('result-view').classList.add('hidden');
-        }
-
-        switchParcours('CEN'); // Init
-    </script>
+<div class="footer">
+  Prototype front-end simple. Tu peux ensuite le coder en React, Vue ou en HTML/CSS/JS selon ton besoin.
+</div>
 </body>
 </html>
